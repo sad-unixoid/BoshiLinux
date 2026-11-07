@@ -1,0 +1,2 @@
+Defaults:live !authenticate
+live ALL=(ALL:ALL) NOPASSWD: /usr/bin/pacman, /usr/bin/systemctl, /usr/bin/mount, /usr/bin/umount
