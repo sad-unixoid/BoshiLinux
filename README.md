@@ -1,3 +1,3 @@
 # BoshiLinux
 
-![.vimrc](https://github.com/Sergo3425/BoshiLinux/blob/main/image/vim.png
+![logo](https://github.com/sad-unixoid/BoshiLinux/blob/main/image/drawing-1.svg)
