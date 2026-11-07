@@ -6,7 +6,7 @@ Type = Package
 Target = base
 
 [Action]
-Description = Creating user 'archie' with UID 1000...
+Description = Creating user 'live' with UID 1000...
 When = PostTransaction
 Depends = shadow
 Exec = /usr/bin/useradd -u 1000 -G adm,wheel,uucp -p '' -s /usr/bin/zsh -m live
