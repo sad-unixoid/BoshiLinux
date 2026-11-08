@@ -16,6 +16,7 @@ darkhttpd
 ddrescue
 dhcpcd
 diffutils
+dialog
 dmidecode
 dmraid
 dnsmasq
