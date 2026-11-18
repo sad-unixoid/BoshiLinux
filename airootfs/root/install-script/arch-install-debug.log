@@ -1,0 +1,33 @@
++ DISK=
++ HOSTNAME=BoshiLinux
++ USERNAME=user
++ PASSWORD=
++ ROOT_PASSWORD=
++ TIMEZONE=
++ LOCALE=en_US.UTF-8
++ KEYMAP=us
++ CPU_MICROCODE=intel-ucode
++ true
+++ dialog --backtitle '' --menu 'Boshi Linux Setup' 20 70 9 1 DISK 2 LOCALE 3 TIMEZONE 4 KEYMAP 5 HOSTNAME 6 CREATE_USER 7 ROOT_PASSWORD 8 CPU_MICROCODE 9 SHOW_SETTINGS 10 START_INSTALLATION 0 EXIT
++ choice=3
++ case "$choice" in
++ select_timezone
+++ ask 'Enter timezone:' ''
+./setup.sh: line 80: ask: command not found
++ TIMEZONE=
++ return
++ true
+++ dialog --backtitle '' --menu 'Boshi Linux Setup' 20 70 9 1 DISK 2 LOCALE 3 TIMEZONE 4 KEYMAP 5 HOSTNAME 6 CREATE_USER 7 ROOT_PASSWORD 8 CPU_MICROCODE 9 SHOW_SETTINGS 10 START_INSTALLATION 0 EXIT
++ choice=5
++ case "$choice" in
++ set_hostname
++ local new_hostname
+++ ask 'Enter hostname:' BoshiLinux
+./setup.sh: line 90: ask: command not found
++ new_hostname=
++ return
++ true
+++ dialog --backtitle '' --menu 'Boshi Linux Setup' 20 70 9 1 DISK 2 LOCALE 3 TIMEZONE 4 KEYMAP 5 HOSTNAME 6 CREATE_USER 7 ROOT_PASSWORD 8 CPU_MICROCODE 9 SHOW_SETTINGS 10 START_INSTALLATION 0 EXIT
++ choice=0
++ case "$choice" in
++ exit 0
