@@ -88,8 +88,7 @@ set_keymap() {
     KEYMAP=$(dialog --backtitle "$BACKTITLE" \
         --menu "Select console keyboard layout:" 14 60 3 \
         "us" "US" \
-        "ru" "Russian" \
-        "de-latin1" "German" \
+        "ru" "Russian" \ "de-latin1" "German" \
         --stdout) || return
 }
 
@@ -189,11 +188,6 @@ validate_settings() {
         return 1
     fi
 
-    if [[ ! -d "/usr/share/zoneinfo/$TIMEZONE" ]]; then
-        msg "Timezone not found: $TIMEZONE"
-        return 1
-    fi
-
     return 0
 }
 
@@ -215,21 +209,22 @@ ${SWAP_PART:+$SWAP_PART}
 Continue?" 14 60; then
         return
     fi
+    clear
 
-    progress_fifo=$(mktemp -u)
-    mkfifo "$progress_fifo"
+    # progress_fifo=$(mktemp -u)
+    # mkfifo "$progress_fifo"
 
     (
-        progress 5 "Preparing partitions..."
+        # progress 5 "Preparing partitions..."
 
-        wipefs -af "$EFI_PART"
-        wipefs -af "$ROOT_PART"
+        # wipefs -af "$EFI_PART"
+        # wipefs -af "$ROOT_PART"
 
-        if [[ -n "$SWAP_PART" ]]; then
-            wipefs -af "$SWAP_PART"
-        fi
+        # if [[ -n "$SWAP_PART" ]]; then
+        #     wipefs -af "$SWAP_PART"
+        # fi
 
-        progress 15 "Formatting partitions..."
+        # progress 15 "Formatting partitions..."
 
         mkfs.fat -F32 "$EFI_PART"
         mkfs.ext4 -F "$ROOT_PART"
@@ -238,7 +233,7 @@ Continue?" 14 60; then
             mkswap "$SWAP_PART"
         fi
 
-        progress 25 "Mounting filesystems..."
+        # progress 25 "Mounting filesystems..."
 
         mount "$ROOT_PART" /mnt
         mount --mkdir "$EFI_PART" /mnt/boot
@@ -247,7 +242,7 @@ Continue?" 14 60; then
             swapon "$SWAP_PART"
         fi
 
-        progress 35 "Installing packages..."
+        # progress 35 "Installing packages..."
 
         local packages=(
             base
@@ -267,11 +262,11 @@ Continue?" 14 60; then
 
         pacstrap -K /mnt "${packages[@]}"
 
-        progress 60 "Generating fstab..."
+        # progress 60 "Generating fstab..."
 
         genfstab -U /mnt >> /mnt/etc/fstab
 
-        progress 70 "Configuring system..."
+        # progress 70 "Configuring system..."
 
         arch-chroot /mnt /bin/bash <<CHROOT
 set -e
@@ -302,7 +297,7 @@ grub-install --target=x86_64-efi \
 grub-mkconfig -o /boot/grub/grub.cfg
 CHROOT
 
-        progress 90 "Unmounting filesystems..."
+        # progress 90 "Unmounting filesystems..."
 
         if [[ -n "$SWAP_PART" ]]; then
             swapoff "$SWAP_PART"
@@ -310,14 +305,12 @@ CHROOT
 
         umount -R /mnt
 
-        progress 100 "Installation completed."
+        # progress 100 "Installation completed."
         sleep 1
-    ) > "$progress_fifo" &
+        )     
 
-    installer_pid=$!
-
-    dialog --backtitle "$BACKTITLE" \
-        --title "Installing Arch Linux" \
+        dialog --backtitle "$BACKTITLE" \
+        --title "Installing Boshi Linux" \
         --gauge "Installing..." \
         12 70 0 < "$progress_fifo"
 
