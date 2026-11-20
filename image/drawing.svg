@@ -9,11 +9,11 @@
    id="svg1"
    inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
    sodipodi:docname="drawing.svg"
+   xml:space="preserve"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
+   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
      id="namedview1"
      pagecolor="#ffffff"
      bordercolor="#000000"
@@ -24,59 +24,57 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      inkscape:zoom="1.4335937"
-     inkscape:cx="204.38147"
-     inkscape:cy="390.97548"
-     inkscape:window-width="951"
-     inkscape:window-height="1038"
-     inkscape:window-x="962"
-     inkscape:window-y="35"
+     inkscape:cx="178.57221"
+     inkscape:cy="263.32426"
+     inkscape:window-width="1906"
+     inkscape:window-height="1066"
+     inkscape:window-x="7"
+     inkscape:window-y="1087"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
-  <defs
-     id="defs1">
-    <rect
+     inkscape:current-layer="layer1"
+     showguides="true" /><defs
+     id="defs1"><clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath54"><path
+         id="path54"
+         style="stroke-width:0.0999999;stroke-linecap:square;paint-order:markers fill stroke;stop-color:#000000"
+         d="m 1691.1994,-792.32001 h 1634.8919 v 92.82806 H 1691.1994 Z" /></clipPath><clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath5"><path
+         id="path5"
+         style="stroke-width:0.1;stroke-linecap:square;paint-order:markers fill stroke;stop-color:#000000"
+         d="m 438.25066,553.76374 859.87054,0 v 201.39554 l -859.87054,0 z"
+         sodipodi:nodetypes="ccccc" /></clipPath><rect
        x="637.69006"
        y="321.03391"
        width="767.56287"
        height="213.04976"
-       id="rect3" />
-    <rect
+       id="rect3" /><rect
        x="108.34341"
        y="314.71182"
        width="585.05438"
        height="146.52156"
-       id="rect7" />
-  </defs>
-  <g
+       id="rect7" /></defs><g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1">
-    <rect
-       style="fill:#c30000;fill-opacity:1;stroke:#000000;stroke-width:0.850232"
-       id="rect6"
-       width="503.51581"
-       height="193.34181"
-       x="5.237113"
-       y="156.46945"
-       ry="42.940693" />
-    <g
+     id="layer1"><circle
+       style="fill:#f80606;stroke:none;stroke-width:1.2487;stroke-opacity:1;fill-opacity:1"
+       id="path2"
+       r="231.91026"
+       cy="256.34879"
+       cx="255.65126" /><g
        transform="matrix(0.0011775,-0.0281024,-0.0281024,-0.0011775,331.99023,432.59348)"
        fill="#000000"
        stroke="none"
        id="g2"
-       style="fill:#000000;fill-opacity:1">
-      <path
+       style="fill:#000000;fill-opacity:1"><path
          d="m 12680,3676 c -23,-22 -1003,-192 -1480,-257 -323,-43 -1037,-105 -1645,-141 l -40,-3 -5,54 c -7,62 -33,91 -84,91 -49,0 -78,-37 -84,-104 l -4,-55 -62,-5 c -84,-8 -310,-22 -711,-46 -187,-11 -412,-24 -500,-30 -88,-5 -239,-14 -335,-20 -96,-5 -215,-12 -265,-15 -437,-25 -1243,-61 -1934,-85 -628,-22 -1542,-10 -2571,35 -686,30 -2107,108 -2713,150 -119,8 -225,15 -233,15 -13,0 -11,-9 11,-48 60,-104 123,-177 198,-229 34,-24 57,-29 195,-44 180,-20 307,-31 657,-59 428,-34 805,-60 1302,-90 923,-54 1352,-70 2113,-77 768,-7 1511,14 2695,77 413,21 453,24 888,50 89,5 241,14 337,20 96,6 283,17 415,25 132,8 281,18 330,20 50,3 111,8 138,11 l 47,5 v -40 c 0,-53 18,-89 51,-107 39,-20 53,-18 88,12 29,24 31,31 31,90 0,35 2,64 4,64 37,0 1090,92 1316,115 80,8 170,17 200,20 262,24 873,128 1468,250 122,25 233,43 245,40 12,-3 30,0 41,8 18,13 18,17 -4,148 -12,74 -24,142 -26,152 -6,21 -53,23 -74,3 z"
          id="path1"
-         style="fill:#000000;fill-opacity:1" />
-    </g>
-    <text
+         style="fill:#000000;fill-opacity:1" /></g><text
        xml:space="preserve"
        transform="matrix(0.73434833,0,0,0.73434833,-436.28551,-31.875395)"
        id="text3"
-       style="font-size:120px;font-family:kilo;-inkscape-font-specification:kilo;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect3);display:inline;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.2"><tspan
+       style="font-size:120px;font-family:kilo;-inkscape-font-specification:kilo;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect3);display:inline;fill:#ebebeb;fill-opacity:1;stroke:#000000;stroke-width:1.2"><tspan
          x="637.68945"
          y="427.20406"
-         id="tspan2">BOSHI</tspan></text>
-  </g>
-</svg>
+         id="tspan1">BOSHI</tspan></text></g></svg>
