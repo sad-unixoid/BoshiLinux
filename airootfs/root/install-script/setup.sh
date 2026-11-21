@@ -312,12 +312,7 @@ CHROOT
         dialog --backtitle "$BACKTITLE" \
         --title "Installing Boshi Linux" \
         --gauge "Installing..." \
-        12 70 0 < "$progress_fifo"
-
-    if ! wait "$installer_pid"; then
-        rm -f "$progress_fifo"
-        die "Installation failed."
-    fi
+        12 70 0 
 
     # rm -f "$progress_fifo"
 
