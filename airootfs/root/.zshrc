@@ -1,1 +1,1 @@
-alias setup='~/install-script/install_src.sh'
+alias setup='~/install-script/setup.sh'

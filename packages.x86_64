@@ -26,7 +26,9 @@ edk2-shell
 efibootmgr
 espeakup
 ethtool
-exfatprogs f2fs-tools fatresize
+exfatprogs
+f2fs-tools
+fatresize
 foot-terminfo
 fsarchiver
 ghostty-terminfo
