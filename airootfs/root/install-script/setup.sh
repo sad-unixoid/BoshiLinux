@@ -24,15 +24,15 @@ die() {
     exit 1
 }
 
-progress() {
-    local percent="$1"
-    local message="$2"
+# progress() {
+#     local percent="$1"
+#     local message="$2"
 
-    echo "$percent"
-    echo "XXX"
-    echo "$message"
-    echo "XXX"
-}
+#     echo "$percent"
+#     echo "XXX"
+#     echo "$message"
+#     echo "XXX"
+# }
 
 select_disk() {
     while true; do
@@ -192,7 +192,7 @@ validate_settings() {
 }
 
 start_installation() {
-    local progress_fifo installer_pid
+    # local progress_fifo installer_pid
 
     if ! validate_settings; then
         return
@@ -319,7 +319,7 @@ CHROOT
         die "Installation failed."
     fi
 
-    rm -f "$progress_fifo"
+    # rm -f "$progress_fifo"
 
     msg "Installation completed successfully.
 
