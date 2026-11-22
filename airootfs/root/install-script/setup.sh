@@ -69,6 +69,44 @@ select_disk() {
         esac
     done
 }
+select_profile() {
+    local choise
+    PROFILE=""
+
+    choice=$(dialog --backtitle "$BACKTITLE" \
+        --menu "Disk Setup" 16 60 5 \
+        "1" "GNOME" \
+        "2" "XFCE4" \
+        "3" "KDE Plasma" \
+        "4" "I3WM" \
+        "0" "Done" \
+        --stdout) || return
+
+    case "$choice" in
+        1)  profile_package=(
+            gnome
+            )
+            PROFILE="GNOME"
+            ;;
+        2)  profile_package=(
+            xfce4 
+            )
+            PROFILE="XFCE4"
+            ;;
+        3)  profile_package=(
+            vim 
+            )
+            PROFILE="vim"
+            ;;
+        4)  profile_package=(
+            xorg
+            i3
+            )
+            PROFILE="I3WM"
+            ;;
+        0) return ;;
+    esac
+}
 
 set_locale() {
     LOCALE=$(dialog --backtitle "$BACKTITLE" \
@@ -165,6 +203,7 @@ LOCALE: $LOCALE
 TIMEZONE: $TIMEZONE
 KEYMAP: $KEYMAP
 HOSTNAME: $HOSTNAME
+PROFILE: $PROFILE
 USERNAME: $USERNAME" \
         18 60
 }
@@ -224,8 +263,6 @@ Continue?" 14 60; then
         #     wipefs -af "$SWAP_PART"
         # fi
 
-        # progress 15 "Formatting partitions..."
-
         mkfs.fat -F32 "$EFI_PART"
         mkfs.ext4 -F "$ROOT_PART"
 
@@ -233,16 +270,12 @@ Continue?" 14 60; then
             mkswap "$SWAP_PART"
         fi
 
-        # progress 25 "Mounting filesystems..."
-
         mount "$ROOT_PART" /mnt
         mount --mkdir "$EFI_PART" /mnt/boot
 
         if [[ -n "$SWAP_PART" ]]; then
             swapon "$SWAP_PART"
         fi
-
-        # progress 35 "Installing packages..."
 
         local packages=(
             base
@@ -262,11 +295,9 @@ Continue?" 14 60; then
 
         pacstrap -K /mnt "${packages[@]}"
 
-        # progress 60 "Generating fstab..."
+        pacstrap -K /mnt "${profile_package[@]}"
 
         genfstab -U /mnt >> /mnt/etc/fstab
-
-        # progress 70 "Configuring system..."
 
         arch-chroot /mnt /bin/bash <<CHROOT
 set -e
@@ -297,28 +328,25 @@ grub-install --target=x86_64-efi \
 grub-mkconfig -o /boot/grub/grub.cfg
 CHROOT
 
-        # progress 90 "Unmounting filesystems..."
-
         if [[ -n "$SWAP_PART" ]]; then
             swapoff "$SWAP_PART"
         fi
 
         umount -R /mnt
 
-        # progress 100 "Installation completed."
         sleep 1
         )     
 
-        dialog --backtitle "$BACKTITLE" \
-        --title "Installing Boshi Linux" \
-        --gauge "Installing..." \
-        12 70 0 
+        # dialog --backtitle "$BACKTITLE" \
+        # --title "Installing Boshi Linux" \
+        # --gauge "Installing..." \
+        # 12 70 0 
 
-    # rm -f "$progress_fifo"
+    # # rm -f "$progress_fifo"
 
-    msg "Installation completed successfully.
+    # msg "Installation completed successfully.
 
-You can now reboot."
+# You can now reboot."
 }
 
 while true; do
@@ -330,9 +358,10 @@ while true; do
         "4" "KEYMAP" \
         "5" "HOSTNAME" \
         "6" "CREATE_USER" \
-        "7" "ROOT_PASSWORD" \
-        "8" "SHOW_SETTINGS" \
-        "9" "START_INSTALLATION" \
+        "7" "SELECT_PROFILE" \
+        "8" "ROOT_PASSWORD" \
+        "9" "SHOW_SETTINGS" \
+        "10" "START_INSTALLATION" \
         "0" "EXIT" \
         --stdout) || exit 0
 
@@ -343,9 +372,10 @@ while true; do
         4) set_keymap ;;
         5) set_hostname ;;
         6) create_user ;;
-        7) set_root_password ;;
-        8) show_settings ;;
-        9) start_installation ;;
+        7) select_profile ;;
+        8) set_root_password ;;
+        9) show_settings ;;
+        10) start_installation ;;
         0) exit 0 ;;
     esac
 done
