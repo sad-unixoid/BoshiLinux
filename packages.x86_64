@@ -117,8 +117,6 @@ usb_modeswitch
 usbmuxd
 usbutils
 vim
-npm
-nodejs
 virtualbox-guest-utils-nox
 vpnc
 wireless-regdb
