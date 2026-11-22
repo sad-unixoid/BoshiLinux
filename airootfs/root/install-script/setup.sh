@@ -11,6 +11,8 @@ LOCALE=""
 TIMEZONE=""
 KEYMAP=""
 HOSTNAME=""
+PROFILE=""
+DISLAY_MANAGER=""
 USERNAME=""
 USER_PASSWORD=""
 ROOT_PASSWORD=""
@@ -69,17 +71,16 @@ select_disk() {
         esac
     done
 }
+
 select_profile() {
     local choise
-    PROFILE=""
-
     choice=$(dialog --backtitle "$BACKTITLE" \
-        --menu "Disk Setup" 16 60 5 \
+        --menu "Select a profile" 16 60 5 \
         "1" "GNOME" \
         "2" "XFCE4" \
         "3" "KDE Plasma" \
         "4" "I3WM" \
-        "0" "Done" \
+        "0" "None" \
         --stdout) || return
 
     case "$choice" in
@@ -108,6 +109,30 @@ select_profile() {
     esac
 }
 
+select_display_manager() {
+    local choise
+
+    choice=$(dialog --backtitle "$BACKTITLE" \
+        --menu "Select a display manager" 16 60 5 \
+        "1" "SDDM" \
+        "2" "GDM" \
+        "0" "None" \
+        --stdout) || return
+
+    case "$choice" in
+        1)  display_manager=(
+            sddm 
+            )
+            PROFILE="GNOME"
+            ;;
+        2)  display_manager=(
+            gdm 
+            )
+            PROFILE="XFCE4"
+            ;;
+        0) return ;;
+    esac
+}
 set_locale() {
     LOCALE=$(dialog --backtitle "$BACKTITLE" \
         --inputbox "Enter locale, for example en_US.UTF-8:" \
@@ -294,8 +319,8 @@ Continue?" 14 60; then
         )
 
         pacstrap -K /mnt "${packages[@]}"
-
         pacstrap -K /mnt "${profile_package[@]}"
+        pacstrap -K /mnt "${display_manager[@]}"
 
         genfstab -U /mnt >> /mnt/etc/fstab
 
@@ -335,7 +360,10 @@ CHROOT
         umount -R /mnt
 
         sleep 1
+        clear
+        echo "Installation completed successfully."
         )     
+
 
         # dialog --backtitle "$BACKTITLE" \
         # --title "Installing Boshi Linux" \
@@ -359,9 +387,10 @@ while true; do
         "5" "HOSTNAME" \
         "6" "CREATE_USER" \
         "7" "SELECT_PROFILE" \
-        "8" "ROOT_PASSWORD" \
-        "9" "SHOW_SETTINGS" \
-        "10" "START_INSTALLATION" \
+        "8" "SELECT_DISPLAY_MANAGER" \
+        "9" "ROOT_PASSWORD" \
+        "10" "SHOW_SETTINGS" \
+        "11" "START_INSTALLATION" \
         "0" "EXIT" \
         --stdout) || exit 0
 
@@ -373,9 +402,10 @@ while true; do
         5) set_hostname ;;
         6) create_user ;;
         7) select_profile ;;
-        8) set_root_password ;;
-        9) show_settings ;;
-        10) start_installation ;;
+        8) select_display_manager ;;
+        9) set_root_password ;;
+        10) show_settings ;;
+        11) start_installation ;;
         0) exit 0 ;;
     esac
 done
