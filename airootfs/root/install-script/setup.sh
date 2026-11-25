@@ -1,21 +1,23 @@
 #!/bin/bash
-
-set -u
+set -e
 
 BACKTITLE="Boshi Linux Setup"
 
 EFI_PART=""
 SWAP_PART=""
 ROOT_PART=""
-LOCALE=""
-TIMEZONE=""
-KEYMAP=""
-HOSTNAME=""
+LOCALE="en_US.UTF-8"
+TIMEZONE="Asia/Irkutsk"
+KEYMAP="us"
+HOSTNAME="BoshiLinux"
 PROFILE=""
-DISLAY_MANAGER=""
-USERNAME=""
+DISPLAY_MANAGER=""
+USERNAME="user"
 USER_PASSWORD=""
 ROOT_PASSWORD=""
+
+profile_package=()
+display_manager=()
 
 msg() {
     dialog --backtitle "$BACKTITLE" --msgbox "$1" 12 60
@@ -26,15 +28,15 @@ die() {
     exit 1
 }
 
-# progress() {
-#     local percent="$1"
-#     local message="$2"
+progress() {
+    local percent="$1"
+    local message="$2"
 
-#     echo "$percent"
-#     echo "XXX"
-#     echo "$message"
-#     echo "XXX"
-# }
+    echo "$percent"
+    echo "XXX"
+    echo "$message"
+    echo "XXX"
+}
 
 select_disk() {
     while true; do
@@ -74,7 +76,7 @@ select_disk() {
 
 select_profile() {
     local choise
-    choice=$(dialog --backtitle "$BACKTITLE" \
+    choise=$(dialog --backtitle "$BACKTITLE" \
         --menu "Select a profile" 16 60 5 \
         "1" "GNOME" \
         "2" "XFCE4" \
@@ -83,24 +85,30 @@ select_profile() {
         "0" "None" \
         --stdout) || return
 
-    case "$choice" in
+    case "$choise" in
         1)  profile_package=(
             gnome
             )
             PROFILE="GNOME"
             ;;
         2)  profile_package=(
+            xorg
+            xorg-xinit
             xfce4 
             )
             PROFILE="XFCE4"
             ;;
         3)  profile_package=(
-            vim 
+            xorg
+            xorg-xinit
+            sxhkd
+            bspwm
             )
-            PROFILE="vim"
+            PROFILE="bspwm"
             ;;
         4)  profile_package=(
             xorg
+            xorg-xinit
             i3
             )
             PROFILE="I3WM"
@@ -112,23 +120,23 @@ select_profile() {
 select_display_manager() {
     local choise
 
-    choice=$(dialog --backtitle "$BACKTITLE" \
+    choise=$(dialog --backtitle "$BACKTITLE" \
         --menu "Select a display manager" 16 60 5 \
         "1" "SDDM" \
         "2" "GDM" \
         "0" "None" \
         --stdout) || return
 
-    case "$choice" in
+    case "$choise" in
         1)  display_manager=(
             sddm 
             )
-            PROFILE="GNOME"
+            DISPLAY_MANAGER="SDDM" 
             ;;
         2)  display_manager=(
             gdm 
             )
-            PROFILE="XFCE4"
+            DISPLAY_MANAGER="GDM" 
             ;;
         0) return ;;
     esac
@@ -256,7 +264,7 @@ validate_settings() {
 }
 
 start_installation() {
-    # local progress_fifo installer_pid
+    local progress_fifo installer_pid
 
     if ! validate_settings; then
         return
@@ -325,7 +333,7 @@ Continue?" 14 60; then
         genfstab -U /mnt >> /mnt/etc/fstab
 
         arch-chroot /mnt /bin/bash <<CHROOT
-set -e
+set -eu
 
 ln -sf "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
 hwclock --systohc
