@@ -6,7 +6,7 @@ BACKTITLE="Boshi Linux Setup"
 EFI_PART=""
 SWAP_PART=""
 ROOT_PART=""
-LOCALE="en_US.UTF-8"
+LOCALE=""
 TIMEZONE="Asia/Irkutsk"
 KEYMAP="us"
 HOSTNAME="BoshiLinux"
@@ -141,11 +141,17 @@ select_display_manager() {
         0) return ;;
     esac
 }
+
 set_locale() {
     LOCALE=$(dialog --backtitle "$BACKTITLE" \
         --inputbox "Enter locale, for example en_US.UTF-8:" \
         10 60 "$LOCALE" \
         --stdout) || return
+
+    # Нормализация: если нет точки — добавляем .UTF-8
+    if [[ "$LOCALE" != *.* ]]; then
+        LOCALE="${LOCALE}.UTF-8"
+    fi
 }
 
 set_timezone() {
