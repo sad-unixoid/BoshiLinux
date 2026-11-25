@@ -270,8 +270,6 @@ validate_settings() {
 }
 
 start_installation() {
-    local progress_fifo installer_pid
-
     if ! validate_settings; then
         return
     fi
@@ -289,108 +287,70 @@ Continue?" 14 60; then
     fi
     clear
 
-    # progress_fifo=$(mktemp -u)
-    # mkfifo "$progress_fifo"
+    local LOG=/tmp/boshi-install.log
+    : > "$LOG"
 
     (
-        # progress 5 "Preparing partitions..."
+        set -Ee
+        trap 'echo "FAILED at line $LINENO: $BASH_COMMAND" >&2' ERR
+        exec >>"$LOG" 2>&1
 
-        # wipefs -af "$EFI_PART"
-        # wipefs -af "$ROOT_PART"
-
-        # if [[ -n "$SWAP_PART" ]]; then
-        #     wipefs -af "$SWAP_PART"
-        # fi
+        echo "=== Started: $(date) ==="
 
         mkfs.fat -F32 "$EFI_PART"
         mkfs.ext4 -F "$ROOT_PART"
-
-        if [[ -n "$SWAP_PART" ]]; then
-            mkswap "$SWAP_PART"
-        fi
+        [[ -n "$SWAP_PART" ]] && mkswap "$SWAP_PART"
 
         mount "$ROOT_PART" /mnt
         mount --mkdir "$EFI_PART" /mnt/boot
+        [[ -n "$SWAP_PART" ]] && swapon "$SWAP_PART"
 
-        if [[ -n "$SWAP_PART" ]]; then
-            swapon "$SWAP_PART"
-        fi
-
-        local packages=(
-            base
-            linux
-            linux-firmware
-            base-devel
-            networkmanager
-            dhcpcd
-            iwd
-            nano
-            vim
-            sudo
-            grub
-            efibootmgr
-            dialog
-        )
-
-        pacstrap -K /mnt "${packages[@]}"
-        pacstrap -K /mnt "${profile_package[@]}"
-        pacstrap -K /mnt "${display_manager[@]}"
+        pacstrap -K /mnt base linux linux-firmware \
+            base-devel networkmanager nano vim sudo \
+            grub efibootmgr dialog
+        [[ ${#profile_package[@]} -gt 0 ]] && pacstrap -K /mnt "${profile_package[@]}"
+        [[ ${#display_manager[@]} -gt 0 ]] && pacstrap -K /mnt "${display_manager[@]}"
 
         genfstab -U /mnt >> /mnt/etc/fstab
 
         arch-chroot /mnt /bin/bash <<CHROOT
-set -eu
-
+set -e
 ln -sf "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
 hwclock --systohc
-
 echo "$LOCALE UTF-8" > /etc/locale.gen
 locale-gen
 echo "LANG=$LOCALE" > /etc/locale.conf
-
 echo "KEYMAP=$KEYMAP" > /etc/vconsole.conf
-
 echo "$HOSTNAME" > /etc/hostname
-
 systemctl enable NetworkManager
-systemctl enable dhcpcd
-systemctl enable iwd
-
 useradd -m -G wheel -s /bin/bash "$USERNAME"
 echo "$USERNAME:$USER_PASSWORD" | chpasswd
 echo "root:$ROOT_PASSWORD" | chpasswd
-
-grub-install --target=x86_64-efi \
-    --efi-directory=/boot \
-    --bootloader-id=GRUB
-
+echo "%wheel ALL=(ALL:ALL) ALL" > /etc/sudoers.d/wheel
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
 grub-mkconfig -o /boot/grub/grub.cfg
 CHROOT
 
-        if [[ -n "$SWAP_PART" ]]; then
-            swapoff "$SWAP_PART"
-        fi
-
+        [[ -n "$SWAP_PART" ]] && swapoff "$SWAP_PART"
         umount -R /mnt
 
-        sleep 1
-        clear
-        echo "Installation completed successfully."
-        )     
+        echo "=== Finished: $(date) ==="
+    )
+    local rc=$?
 
+    if [[ $rc -ne 0 ]]; then
+        msg "Installation failed (exit code: $rc).
 
-        # dialog --backtitle "$BACKTITLE" \
-        # --title "Installing Boshi Linux" \
-        # --gauge "Installing..." \
-        # 12 70 0 
+Last lines of $LOG:
 
-    # # rm -f "$progress_fifo"
+$(tail -n 15 "$LOG")"
+        return 1
+    fi
 
-    # msg "Installation completed successfully.
+    msg "Installation completed successfully.
 
-# You can now reboot."
+You can now reboot."
 }
-
 while true; do
     choice=$(dialog --backtitle "$BACKTITLE" \
         --menu "Boshi Linux Setup" 20 70 10 \
